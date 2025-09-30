@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.autoshop.controller.DashboardController"
+            style="-fx-background: #000000;">
+
+    <VBox spacing="25" styleClass="content-panel" style="-fx-padding: 25;">
+
+        <!-- Заголовок -->
+        <Label text="Дашборд автомастерской" styleClass="title"/>
+
+        <!-- Карточки общей статистики -->
+        <HBox spacing="20">
+            <VBox styleClass="content-panel" alignment="CENTER" spacing="8">
+                <Label text="Клиенты" style="-fx-text-fill: #aaaaaa;"/>
+                <Label fx:id="totalClientsLabel" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+            </VBox>
+            <VBox styleClass="content-panel" alignment="CENTER" spacing="8">
+                <Label text="Автомобили" style="-fx-text-fill: #aaaaaa;"/>
+                <Label fx:id="totalVehiclesLabel" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+            </VBox>
+            <VBox styleClass="content-panel" alignment="CENTER" spacing="8">
+                <Label text="Услуги" style="-fx-text-fill: #aaaaaa;"/>
+                <Label fx:id="totalServicesLabel" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #9b59b6;"/>
+            </VBox>
+            <VBox styleClass="content-panel" alignment="CENTER" spacing="8">
+                <Label text="Сотрудники" style="-fx-text-fill: #aaaaaa;"/>
+                <Label fx:id="totalEmployeesLabel" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #e67e22;"/>
+            </VBox>
+            <VBox styleClass="content-panel" alignment="CENTER" spacing="8">
+                <Label text="Записи" style="-fx-text-fill: #aaaaaa;"/>
+                <Label fx:id="totalAppointmentsLabel" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1abc9c;"/>
+            </VBox>
+        </HBox>
+
+        <!-- Статусы записей -->
+        <VBox spacing="12">
+            <Label text="Статусы записей" styleClass="subtitle"/>
+            <GridPane hgap="30" vgap="10">
+                <Label text="Запланировано:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-text-fill: #3498db;"/>
+                <Label fx:id="scheduledLabel" GridPane.rowIndex="0" GridPane.columnIndex="1" style="-fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+
+                <Label text="В работе:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-text-fill: #f39c12;"/>
+                <Label fx:id="inProgressLabel" GridPane.rowIndex="1" GridPane.columnIndex="1" style="-fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+
+                <Label text="Завершено:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-text-fill: #27ae60;"/>
+                <Label fx:id="completedLabel" GridPane.rowIndex="2" GridPane.columnIndex="1" style="-fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+
+                <Label text="Отменено:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-text-fill: #e74c3c;"/>
+                <Label fx:id="cancelledLabel" GridPane.rowIndex="3" GridPane.columnIndex="1" style="-fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+            </GridPane>
+        </VBox>
+
+        <!-- Финансовая сводка -->
+        <VBox spacing="12">
+            <Label text="Финансовая сводка" styleClass="subtitle"/>
+            <GridPane hgap="30" vgap="10">
+                <Label text="Общий доход:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-text-fill: #ffffff;"/>
+                <Label fx:id="totalRevenueLabel" GridPane.rowIndex="0" GridPane.columnIndex="1" style="-fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+
+                <Label text="Средний чек:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-text-fill: #ffffff;"/>
+                <Label fx:id="averageCheckLabel" GridPane.rowIndex="1" GridPane.columnIndex="1" style="-fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+
+                <Label text="Доход за сегодня:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-text-fill: #ffffff;"/>
+                <Label fx:id="todayRevenueLabel" GridPane.rowIndex="2" GridPane.columnIndex="1" style="-fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+            </GridPane>
+        </VBox>
+
+        <!-- Последние записи -->
+        <VBox spacing="12">
+            <Label text="Последние записи" styleClass="subtitle"/>
+            <VBox fx:id="recentAppointmentsBox" styleClass="content-panel" spacing="8">
+                <!-- Динамически заполняется из контроллера -->
+            </VBox>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

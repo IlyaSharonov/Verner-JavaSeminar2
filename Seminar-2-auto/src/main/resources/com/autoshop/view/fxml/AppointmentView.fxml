@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.autoshop.controller.AppointmentController" style="-fx-background: #000000;"
+      spacing="20" styleClass="glass-panel">
+
+    <!-- Заголовок -->
+    <Label text="Управление записями" styleClass="title"/>
+
+    <!-- Таблица записей -->
+    <TableView fx:id="appointmentsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="dateColumn" text="Дата и время" prefWidth="150"/>
+            <TableColumn fx:id="vehicleColumn" text="Автомобиль" prefWidth="120"/>
+            <TableColumn fx:id="employeeColumn" text="Сотрудник" prefWidth="180"/>
+            <TableColumn fx:id="statusColumn" text="Статус" prefWidth="120"/>
+            <TableColumn fx:id="totalPriceColumn" text="Сумма" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <!-- Форма создания записи -->
+    <Label text="Создать новую запись:" styleClass="subtitle"/>
+
+    <GridPane hgap="10" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints halignment="RIGHT" prefWidth="120"/>
+            <ColumnConstraints halignment="LEFT" prefWidth="200"/>
+            <ColumnConstraints halignment="RIGHT" prefWidth="120"/>
+            <ColumnConstraints halignment="LEFT" prefWidth="200"/>
+        </columnConstraints>
+
+        <Label text="Автомобиль*:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="vehicleCombo" prefWidth="200" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Услуга:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <HBox spacing="5" GridPane.rowIndex="0" GridPane.columnIndex="3">
+            <ComboBox fx:id="serviceCombo" prefWidth="150"/>
+            <Button fx:id="addServiceToAppointmentButton" text="+" onAction="#handleAddServiceToAppointment" styleClass="button, add-button"/>
+        </HBox>
+
+        <Label text="Сотрудник*:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="employeeCombo" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Дата и время*:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <HBox spacing="5" GridPane.rowIndex="1" GridPane.columnIndex="3">
+            <DatePicker fx:id="dateDatePicker"/>
+            <Spinner fx:id="dateHourSpinner" prefWidth="60"/>
+            <Label text=":" style="-fx-text-fill: #ffffff;"/>
+            <Spinner fx:id="dateMinuteSpinner" prefWidth="60"/>
+        </HBox>
+
+        <Label text="Статус:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="statusCombo" prefWidth="200" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Примечания:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextArea fx:id="notesArea" prefHeight="60" GridPane.rowIndex="3" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+    </GridPane>
+
+    <!-- Итоговая сводка -->
+    <HBox spacing="10" alignment="CENTER">
+        <Label text="Итого:" style="-fx-font-weight: bold; -fx-text-fill: #ffffff;"/>
+        <Label fx:id="totalPriceLabel" text="0.00 руб." style="-fx-text-fill: #ffffff;"/>
+        <Label text="Время:" style="-fx-text-fill: #ffffff;"/>
+        <Label fx:id="totalDurationLabel" text="0 мин" style="-fx-text-fill: #ffffff;"/>
+        <Label text="Завершение:" style="-fx-text-fill: #ffffff;"/>
+        <Label fx:id="completionTimeLabel" text="—" style="-fx-text-fill: #ffffff;"/>
+    </HBox>
+
+    <!-- Кнопки управления -->
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="addButton" text="Добавить запись" onAction="#handleAddAppointment" styleClass="button, add-button"/>
+        <Button fx:id="updateButton" text="Обновить" onAction="#handleUpdateAppointment" styleClass="button, update-button"/>
+        <Button fx:id="deleteButton" text="Удалить" onAction="#handleDeleteAppointment" styleClass="button, delete-button"/>
+        <Button fx:id="clearButton" text="Очистить" onAction="#handleClearForm" styleClass="button, clear-button"/>
+    </HBox>
+
+    <!-- Подсказка -->
+    <Label text="* — обязательные поля" styleClass="hint"/>
+
+</VBox>

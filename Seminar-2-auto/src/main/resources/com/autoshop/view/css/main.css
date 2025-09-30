@@ -1,0 +1,197 @@
+/* ================ ГЛОБАЛЬНЫЕ СТИЛИ ================ */
+.root {
+    -fx-font-family: "SF Pro Display", "Segoe UI", "Helvetica Neue", sans-serif;
+    -fx-background: #000000;
+    -fx-text-fill: #ffffff;
+    -fx-base: #000000;
+}
+
+/* ================ ЭФФЕКТ СТЕКЛА (GLASSMORPHISM) ================ */
+.glass-panel {
+    -fx-background-color: rgba(30, 30, 30, 0.75);
+    -fx-background-radius: 16px;
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-width: 1px;
+    -fx-effect: innershadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);
+    -fx-padding: 20px;
+}
+
+/* ================ АНИМАЦИИ (через плавные переходы) ================ */
+.button,
+.nav-button,
+.text-field,
+.combo-box,
+.date-picker,
+.spinner {
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+/* ================ ЗАГОЛОВКИ ================ */
+.title {
+    -fx-font-size: 24px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 0 0 20px 0;
+}
+
+.subtitle {
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 15px 0 12px 0;
+}
+
+/* ================ ТАБЛИЦЫ ================ */
+.table-view {
+    -fx-background-color: rgba(25, 25, 25, 0.8);
+    -fx-table-cell-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-width: 1px;
+    -fx-background-radius: 12px;
+}
+
+.table-view .column-header {
+    -fx-background-color: rgba(40, 40, 40, 0.9);
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-font-weight: 600;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 10px 10px 0 0;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: rgba(35, 35, 35, 0.85);
+    -fx-text-fill: #ffffff;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: rgba(30, 30, 30, 0.85);
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: rgba(231, 76, 60, 0.35);
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #ffffff;
+}
+
+/* ================ ПОЛЯ ВВОДА ================ */
+.text-field,
+.text-area,
+.combo-box .combo-box-popup .list-view,
+.date-picker,
+.spinner {
+    -fx-background-color: rgba(40, 40, 40, 0.8);
+    -fx-border-color: rgba(255, 255, 255, 0.2);
+    -fx-border-radius: 8px;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-padding: 10px 12px;
+}
+
+.text-field:focused,
+.combo-box:focused {
+    -fx-border-color: #ff0000;
+    -fx-border-width: 2px;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #ffffff;
+}
+
+/* ================ КНОПКИ ================ */
+.button {
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+    -fx-background-radius: 8px;
+    -fx-pref-height: 38px;
+    -fx-font-weight: 600;
+    -fx-effect: null;
+}
+
+.add-button { -fx-background-color: #e74c3c; }
+.add-button:hover { -fx-background-color: #c0392b; }
+.add-button:pressed { -fx-background-color: #a93226; }
+
+.update-button { -fx-background-color: #e74c3c; }
+.update-button:hover { -fx-background-color: #c0392b; }
+.update-button:pressed { -fx-background-color: #a93226; }
+
+.delete-button { -fx-background-color: #e74c3c; }
+.delete-button:hover { -fx-background-color: #c0392b; }
+.delete-button:pressed { -fx-background-color: #a93226; }
+
+.clear-button { -fx-background-color: #7f8c8d; }
+.clear-button:hover { -fx-background-color: #95a5a6; }
+.clear-button:pressed { -fx-background-color: #bdc3c7; }
+
+/* ================ НАВИГАЦИЯ ================ */
+.nav-button {
+    -fx-background-color: rgba(50, 50, 50, 0.6);
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-pref-width: 180px;
+    -fx-pref-height: 42px;
+    -fx-background-radius: 10px;
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-width: 1px;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(231, 76, 60, 0.4);
+}
+
+.nav-button:pressed {
+    -fx-background-color: rgba(231, 76, 60, 0.6);
+}
+
+/* ================ МЕНЮ ================ */
+.menu-bar {
+    -fx-background-color: rgba(10, 10, 10, 0.95);
+}
+
+.menu .label,
+.menu-item .label {
+    -fx-text-fill: #ffffff;
+}
+
+.menu-item:focused,
+.menu-item:hover {
+    -fx-background-color: rgba(231, 76, 60, 0.25);
+}
+
+/* ================ МЕТКИ И ПОДСКАЗКИ ================ */
+.label {
+    -fx-text-fill: #ffffff;
+}
+
+.hint {
+    -fx-font-size: 12px;
+    -fx-text-fill: #aaaaaa;
+    -fx-padding: 6px 0 0 0;
+}
+
+/* ================ SCROLL PANE ================ */
+.scroll-pane,
+.scroll-pane .corner {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .scroll-bar:horizontal,
+.scroll-pane .scroll-bar:vertical {
+    -fx-background-color: rgba(50, 50, 50, 0.7);
+}
+
+.scroll-pane .scroll-bar .thumb {
+    -fx-background-color: rgba(231, 76, 60, 0.6);
+    -fx-background-radius: 6px;
+}
+
+.scroll-pane .scroll-bar .thumb:hover {
+    -fx-background-color: rgba(231, 76, 60, 0.8);
+}

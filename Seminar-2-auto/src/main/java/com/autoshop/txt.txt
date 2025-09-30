@@ -1,0 +1,25 @@
+src/
+├── main/
+│   ├── java/
+│   │   └── com/
+│   │       └── autoshop/
+│   │           ├── Main.java
+│   │           ├── config/
+│   │           │   └── JavaFXConfig.java
+│   │           ├── model/
+│   │           │   ├── interfaces/
+│   │           │   ├── entities/
+│   │           │   └── manager/
+│   │           ├── service/
+│   │           ├── controller/
+│   │           ├── view/
+│   │           │   ├── components/
+│   │           │   ├── fxml/
+│   │           │   └── css/
+│   │           └── util/
+│   └── resources/
+│       └── com/
+│           └── autoshop/
+│               └── view/
+│                   ├── fxml/
+│                   └── css/
